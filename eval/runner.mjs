@@ -1,11 +1,13 @@
 // Usage:
 //   npm run eval -- --out eval/results/full-2026-11-01.jsonl
 //   npm run eval -- --stages S0,S3 --prompts d01,g01 --reps 2 --allow-unfrozen --out eval/results/smoke-1.jsonl
+//   npm run eval -- --stages S3all --out eval/results/ablation-s3all-2026-11-27.jsonl   (ablation, eval/stages/ablations.js)
 import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { EVAL_CONFIG } from './config.js';
 import { STAGES } from './stages/index.js';
+import { ABLATION_STAGES } from './stages/ablations.js';
 import { loadCorpus, validateCorpus, assertFrozen } from './corpus/corpus.js';
 import { runMatrix, collectMeta } from './runner/core.js';
 import { callOllamaDetailed, OLLAMA_MODEL, OLLAMA_URL } from '../src/llm.js';
@@ -34,7 +36,7 @@ if (!args['allow-unfrozen']) {
   assertFrozen(corpus);
 }
 
-const stages = args.stages.split(',').map(id => STAGES[id] ?? (() => { throw new Error(`unknown stage ${id}`); })());
+const stages = args.stages.split(',').map(id => STAGES[id] ?? ABLATION_STAGES[id] ?? (() => { throw new Error(`unknown stage ${id}`); })());
 const wanted = args.prompts ? new Set(args.prompts.split(',')) : null;
 const prompts = corpus.prompts.filter(p => !wanted || wanted.has(p.id));
 const reps = Number(args.reps);

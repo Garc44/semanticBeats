@@ -375,7 +375,9 @@ const dcell = c => `${num(c.estimate)} {\\footnotesize ${ciStr(c)}}`;
 write('iterationen-differenz.tex', [
   '\\begin{tabular}{@{}l l l l l@{}}',
   '\\toprule',
-  'Stufe & Treue über Zufall (vorab) & Treue über Zufall (Code) & Vielfalt & Gedränge im Bass \\\\',
+  ' & \\multicolumn{2}{c}{Treue über Zufall} & & \\\\',
+  '\\cmidrule(lr){2-3}',
+  'Stufe & vorab & Code & Vielfalt & Gedränge im Bass \\\\',
   '\\midrule',
   ...['S2', ...SELECTION, 'S6'].map(s => {
     const d = it[s].pairedDiffRun2MinusRun1;

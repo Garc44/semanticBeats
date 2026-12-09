@@ -10,6 +10,7 @@
     "test:watch": "vitest",
     "eval": "node --import ./eval/node-hooks/register.mjs eval/runner.mjs",
     "eval:analyze": "node eval/analyze.mjs",
+    "eval:thesis": "node --import ./eval/node-hooks/register.mjs eval/report/thesisReport.mjs",
     "eval:freeze": "node eval/corpus/freeze.mjs",
     "eval:sounds": "node eval/scripts/snapshotSounds.mjs",
     "eval:graph": "node --import ./eval/node-hooks/register.mjs eval/graph/exportGraph.mjs"

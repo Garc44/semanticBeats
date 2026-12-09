@@ -1,0 +1,965 @@
+{
+  "generatedFrom": {
+    "run1": "eval/results/full-2026-11-08.jsonl",
+    "run2": "eval/results/full-lib2-2026-11-18.jsonl",
+    "catalogWidth": "eval/results/full-lib2-2026-11-18.catalog-width.json"
+  },
+  "bootstrap": {
+    "iterations": 10000,
+    "alpha": 0.05,
+    "seed": 20261012
+  },
+  "iterations": {
+    "stages": {
+      "S2": {
+        "pairedDiffRun2MinusRun1": {
+          "validityRate": {
+            "estimate": 0.09999999999999998,
+            "lower": 0,
+            "upper": 0.2,
+            "n": 40
+          },
+          "f1Code": {
+            "estimate": -0.015873015873015876,
+            "lower": -0.03142857142857147,
+            "upper": 0.0294959452312393,
+            "n": 35
+          },
+          "liftF1": {
+            "estimate": 0.02528915528915532,
+            "lower": 0,
+            "upper": 0.038648018648018645,
+            "n": 35
+          },
+          "liftF1Code": {
+            "estimate": 0.02528915528915532,
+            "lower": 0,
+            "upper": 0.038648018648018645,
+            "n": 35
+          },
+          "entropy": {
+            "estimate": 0.1084876794899376,
+            "lower": 1.1102230246251565e-16,
+            "upper": 0.16666666666666652,
+            "n": 36
+          },
+          "inKey": {
+            "estimate": 0.005320512820512713,
+            "lower": -0.007467532467532623,
+            "upper": 0.03883547008547017,
+            "n": 35
+          },
+          "clashRate": {
+            "estimate": -0.01687830687830688,
+            "lower": -0.06944444444444445,
+            "upper": -0.0026643990929705597,
+            "n": 31
+          },
+          "lowCrowding": {
+            "estimate": 0.19487179487179487,
+            "lower": 0.12023809523809524,
+            "upper": 0.2420634920634921,
+            "n": 31
+          },
+          "latencyMedian": {
+            "estimate": 5229.438062750152,
+            "lower": 4157.552989251097,
+            "upper": 6917.413979250239,
+            "n": 40
+          }
+        }
+      },
+      "S3": {
+        "pairedDiffRun2MinusRun1": {
+          "validityRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "f1Code": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.00860389610389611,
+            "n": 39
+          },
+          "liftF1": {
+            "estimate": -0.0004595404595404695,
+            "lower": -0.03292263292263295,
+            "upper": 0.058883061383061375,
+            "n": 39
+          },
+          "liftF1Code": {
+            "estimate": 0.008333333333333304,
+            "lower": 0,
+            "upper": 0.032051282051282076,
+            "n": 39
+          },
+          "entropy": {
+            "estimate": 0.2595648070224299,
+            "lower": 0.18124781205378146,
+            "upper": 0.3065166884247503,
+            "n": 40
+          },
+          "inKey": {
+            "estimate": -0.0027309332824039245,
+            "lower": -0.011845238095238186,
+            "upper": 0.004860258924904215,
+            "n": 40
+          },
+          "clashRate": {
+            "estimate": -0.020703933747412,
+            "lower": -0.07390923890923892,
+            "upper": 0.028179174447556785,
+            "n": 40
+          },
+          "lowCrowding": {
+            "estimate": 0.055686274509803915,
+            "lower": 0.0046428571428571395,
+            "upper": 0.09875,
+            "n": 40
+          },
+          "latencyMedian": {
+            "estimate": 3176.423072750098,
+            "lower": 2547.367697500158,
+            "upper": 4045.4835099997,
+            "n": 40
+          }
+        },
+        "combinationsMedian": {
+          "run1": 5,
+          "run2": 7
+        },
+        "mostFrequentMedian": {
+          "run1": 4.5,
+          "run2": 2.5
+        },
+        "shareRunsWithV2Pattern": 0.9375
+      },
+      "S4": {
+        "pairedDiffRun2MinusRun1": {
+          "validityRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "f1Code": {
+            "estimate": 0,
+            "lower": -0.008787878787878817,
+            "upper": 0.007659007659007594,
+            "n": 39
+          },
+          "liftF1": {
+            "estimate": 0.014984100866453881,
+            "lower": -0.03976190476190475,
+            "upper": 0.05282051282051281,
+            "n": 39
+          },
+          "liftF1Code": {
+            "estimate": 0.007894605394605403,
+            "lower": -0.0048484848484849075,
+            "upper": 0.03575535575535582,
+            "n": 39
+          },
+          "entropy": {
+            "estimate": 0.14313637641589882,
+            "lower": 0.07156818820794941,
+            "upper": 0.22946180745603179,
+            "n": 40
+          },
+          "inKey": {
+            "estimate": 0.03347464025482594,
+            "lower": 0.0054868521172869444,
+            "upper": 0.05303976231334373,
+            "n": 40
+          },
+          "clashRate": {
+            "estimate": -0.047600859788359776,
+            "lower": -0.09705357142857143,
+            "upper": -0.028593073593073642,
+            "n": 40
+          },
+          "lowCrowding": {
+            "estimate": 0.05940476190476191,
+            "lower": 0.021666666666666667,
+            "upper": 0.09799603174603175,
+            "n": 40
+          },
+          "latencyMedian": {
+            "estimate": 148.02921850018902,
+            "lower": -447.90525075094774,
+            "upper": 765.7976252499502,
+            "n": 40
+          }
+        },
+        "combinationsMedian": {
+          "run1": 6,
+          "run2": 8
+        },
+        "mostFrequentMedian": {
+          "run1": 3,
+          "run2": 2
+        },
+        "shareRunsWithV2Pattern": 0.93
+      },
+      "S5": {
+        "pairedDiffRun2MinusRun1": {
+          "validityRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "f1Code": {
+            "estimate": -0.0004452083863849543,
+            "lower": -0.011428571428571455,
+            "upper": 0,
+            "n": 39
+          },
+          "liftF1": {
+            "estimate": 0.006130536130536185,
+            "lower": -0.01904761904761905,
+            "upper": 0.05657342657342651,
+            "n": 39
+          },
+          "liftF1Code": {
+            "estimate": 0.01531024531024533,
+            "lower": -0.004444444444444445,
+            "upper": 0.03270499108734409,
+            "n": 39
+          },
+          "entropy": {
+            "estimate": 0.14313637641589877,
+            "lower": 0.08880587359748643,
+            "upper": 0.21470456462384802,
+            "n": 40
+          },
+          "inKey": {
+            "estimate": 0.022539682539682415,
+            "lower": -0.0014536340852129848,
+            "upper": 0.04192307692307684,
+            "n": 40
+          },
+          "clashRate": {
+            "estimate": 0.003108465608465595,
+            "lower": -0.04098214285714286,
+            "upper": 0.05341269841269843,
+            "n": 40
+          },
+          "lowCrowding": {
+            "estimate": 0.04283088235294118,
+            "lower": 0.007291666666666667,
+            "upper": 0.10555555555555557,
+            "n": 40
+          },
+          "latencyMedian": {
+            "estimate": 386.78217700030655,
+            "lower": 22.817708249553107,
+            "upper": 1156.4974170007044,
+            "n": 40
+          }
+        },
+        "combinationsMedian": {
+          "run1": 6,
+          "run2": 7
+        },
+        "mostFrequentMedian": {
+          "run1": 3,
+          "run2": 3
+        },
+        "shareRunsWithV2Pattern": 0.92
+      },
+      "S6": {
+        "pairedDiffRun2MinusRun1": {
+          "validityRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "f1Code": {
+            "estimate": 0,
+            "lower": -0.00401598401598402,
+            "upper": 0.0008543417366946859,
+            "n": 39
+          },
+          "liftF1": {
+            "estimate": -0.002696078431372456,
+            "lower": -0.014665334665334706,
+            "upper": 0,
+            "n": 39
+          },
+          "liftF1Code": {
+            "estimate": -0.002696078431372456,
+            "lower": -0.014665334665334706,
+            "upper": 0,
+            "n": 39
+          },
+          "entropy": {
+            "estimate": -0.014757242832183604,
+            "lower": -0.09768762011528614,
+            "upper": 0.048843810057643045,
+            "n": 40
+          },
+          "inKey": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "clashRate": {
+            "estimate": 0.0125,
+            "lower": -0.0073611111111111065,
+            "upper": 0.02819444444444444,
+            "n": 40
+          },
+          "lowCrowding": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0,
+            "n": 40
+          },
+          "latencyMedian": {
+            "estimate": -284.0931040002033,
+            "lower": -371.71788549842313,
+            "upper": -144.76023900008295,
+            "n": 40
+          }
+        }
+      }
+    },
+    "rules": {
+      "H1_supported": true,
+      "H2_supported": false,
+      "deltaCombinations": {
+        "S3": 2,
+        "S4": 2,
+        "S5": 1
+      },
+      "fidelityImprovementShown": {
+        "S2": false,
+        "S3": false,
+        "S4": false,
+        "S5": false,
+        "S6": false
+      }
+    }
+  },
+  "pilotRun2": {
+    "prompts": [
+      "d01",
+      "d02",
+      "a01",
+      "a02",
+      "s01",
+      "s02",
+      "u01",
+      "u02"
+    ],
+    "runs": 400,
+    "validityS3toS6": 1,
+    "crashes": 0,
+    "shareRunsWithV2PatternS3toS5": 0.9583333333333334,
+    "errorClasses": [
+      "unknown_sound",
+      "degenerate",
+      "syntax",
+      "unknown_function"
+    ],
+    "newErrorClasses": []
+  },
+  "baselines": {
+    "libraryV1": {
+      "sizes": [
+        9,
+        16,
+        13
+      ],
+      "all": {
+        "randomMedian": 0.16640294653115179,
+        "ceilingMedian": 0.5,
+        "randomMean": 0.1575645084911194,
+        "ceilingMean": 0.45251415251415256,
+        "prompts": 39
+      },
+      "byCategory": {
+        "direct_hit": {
+          "randomMedian": 0.15551441080287243,
+          "ceilingMedian": 0.4444444444444444,
+          "randomMean": 0.1696044037870962,
+          "ceilingMean": 0.43055555555555564,
+          "prompts": 10
+        },
+        "alias": {
+          "randomMedian": 0.12788666402448487,
+          "ceilingMedian": 0.4722222222222222,
+          "randomMean": 0.13401404151404167,
+          "ceilingMean": 0.4536724386724386,
+          "prompts": 10
+        },
+        "structure": {
+          "randomMedian": 0.19956510577504155,
+          "ceilingMedian": 0.4722222222222222,
+          "randomMean": 0.19492269719833802,
+          "ceilingMean": 0.473015873015873,
+          "prompts": 10
+        },
+        "underspecified": {
+          "randomMedian": 0.13644413812683115,
+          "ceilingMedian": 0.5,
+          "randomMean": 0.12884493401765515,
+          "ceilingMean": 0.4528459195125861,
+          "prompts": 9
+        }
+      }
+    },
+    "libraryV2": {
+      "sizes": [
+        44,
+        51,
+        39
+      ],
+      "all": {
+        "randomMedian": 0.1290980903188158,
+        "ceilingMedian": 0.5714285714285715,
+        "randomMean": 0.14948442874933562,
+        "ceilingMean": 0.5368950138180908,
+        "prompts": 39
+      },
+      "byCategory": {
+        "direct_hit": {
+          "randomMedian": 0.16922204181791375,
+          "ceilingMedian": 0.5727272727272728,
+          "randomMean": 0.15982056359579072,
+          "ceilingMean": 0.5567171717171717,
+          "prompts": 10
+        },
+        "alias": {
+          "randomMedian": 0.12688006484385142,
+          "ceilingMedian": 0.6,
+          "randomMean": 0.1441806459103912,
+          "ceilingMean": 0.5736813186813186,
+          "prompts": 10
+        },
+        "structure": {
+          "randomMedian": 0.15520502716332038,
+          "ceilingMedian": 0.5,
+          "randomMean": 0.16835635085444173,
+          "ceilingMean": 0.5115873015873016,
+          "prompts": 10
+        },
+        "underspecified": {
+          "randomMedian": 0.1090580592189911,
+          "ceilingMedian": 0.5,
+          "randomMean": 0.12292412417976159,
+          "ceilingMean": 0.5021164021164021,
+          "prompts": 9
+        }
+      }
+    }
+  },
+  "recallByKind": {
+    "S2": {
+      "direct_hit": {
+        "subgenre": {
+          "recall": 0.27710843373493976,
+          "expectedTerms": 83
+        },
+        "character": {
+          "recall": 0,
+          "expectedTerms": 70
+        },
+        "element": {
+          "recall": 0.7413793103448276,
+          "expectedTerms": 58
+        }
+      },
+      "alias": {
+        "subgenre": {
+          "recall": 0.04838709677419355,
+          "expectedTerms": 62
+        },
+        "character": {
+          "recall": 0.5606060606060606,
+          "expectedTerms": 132
+        },
+        "element": {
+          "recall": 0.6486486486486487,
+          "expectedTerms": 37
+        }
+      },
+      "structure": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 10
+        },
+        "character": {
+          "recall": 0.45454545454545453,
+          "expectedTerms": 77
+        },
+        "element": {
+          "recall": 0.6741573033707865,
+          "expectedTerms": 89
+        }
+      },
+      "underspecified": {
+        "subgenre": {
+          "recall": 0.5581395348837209,
+          "expectedTerms": 43
+        },
+        "character": {
+          "recall": 0.3162393162393162,
+          "expectedTerms": 117
+        },
+        "element": {
+          "recall": 0.7647058823529411,
+          "expectedTerms": 17
+        }
+      }
+    },
+    "S3": {
+      "direct_hit": {
+        "subgenre": {
+          "recall": 0.15,
+          "expectedTerms": 100
+        },
+        "character": {
+          "recall": 0.05555555555555555,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.8571428571428571,
+          "expectedTerms": 70
+        }
+      },
+      "alias": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 70
+        },
+        "character": {
+          "recall": 0.49333333333333335,
+          "expectedTerms": 150
+        },
+        "element": {
+          "recall": 0.925,
+          "expectedTerms": 40
+        }
+      },
+      "structure": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 10
+        },
+        "character": {
+          "recall": 0.45555555555555555,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.7545454545454545,
+          "expectedTerms": 110
+        }
+      },
+      "underspecified": {
+        "subgenre": {
+          "recall": 0.56,
+          "expectedTerms": 50
+        },
+        "character": {
+          "recall": 0.35384615384615387,
+          "expectedTerms": 130
+        },
+        "element": {
+          "recall": 0.95,
+          "expectedTerms": 20
+        }
+      }
+    },
+    "S4": {
+      "direct_hit": {
+        "subgenre": {
+          "recall": 0.21,
+          "expectedTerms": 100
+        },
+        "character": {
+          "recall": 0.044444444444444446,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.8571428571428571,
+          "expectedTerms": 70
+        }
+      },
+      "alias": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 70
+        },
+        "character": {
+          "recall": 0.5333333333333333,
+          "expectedTerms": 150
+        },
+        "element": {
+          "recall": 0.875,
+          "expectedTerms": 40
+        }
+      },
+      "structure": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 10
+        },
+        "character": {
+          "recall": 0.4222222222222222,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.7090909090909091,
+          "expectedTerms": 110
+        }
+      },
+      "underspecified": {
+        "subgenre": {
+          "recall": 0.52,
+          "expectedTerms": 50
+        },
+        "character": {
+          "recall": 0.34615384615384615,
+          "expectedTerms": 130
+        },
+        "element": {
+          "recall": 1,
+          "expectedTerms": 20
+        }
+      }
+    },
+    "S5": {
+      "direct_hit": {
+        "subgenre": {
+          "recall": 0.25,
+          "expectedTerms": 100
+        },
+        "character": {
+          "recall": 0.1,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.8571428571428571,
+          "expectedTerms": 70
+        }
+      },
+      "alias": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 70
+        },
+        "character": {
+          "recall": 0.52,
+          "expectedTerms": 150
+        },
+        "element": {
+          "recall": 0.7,
+          "expectedTerms": 40
+        }
+      },
+      "structure": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 10
+        },
+        "character": {
+          "recall": 0.43333333333333335,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.6909090909090909,
+          "expectedTerms": 110
+        }
+      },
+      "underspecified": {
+        "subgenre": {
+          "recall": 0.5,
+          "expectedTerms": 50
+        },
+        "character": {
+          "recall": 0.3076923076923077,
+          "expectedTerms": 130
+        },
+        "element": {
+          "recall": 1,
+          "expectedTerms": 20
+        }
+      }
+    },
+    "S6": {
+      "direct_hit": {
+        "subgenre": {
+          "recall": 0.47,
+          "expectedTerms": 100
+        },
+        "character": {
+          "recall": 0.3333333333333333,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 0.8571428571428571,
+          "expectedTerms": 70
+        }
+      },
+      "alias": {
+        "subgenre": {
+          "recall": 0.35714285714285715,
+          "expectedTerms": 70
+        },
+        "character": {
+          "recall": 0.4533333333333333,
+          "expectedTerms": 150
+        },
+        "element": {
+          "recall": 1,
+          "expectedTerms": 40
+        }
+      },
+      "structure": {
+        "subgenre": {
+          "recall": 0,
+          "expectedTerms": 10
+        },
+        "character": {
+          "recall": 0.3333333333333333,
+          "expectedTerms": 90
+        },
+        "element": {
+          "recall": 1,
+          "expectedTerms": 110
+        }
+      },
+      "underspecified": {
+        "subgenre": {
+          "recall": 0.6,
+          "expectedTerms": 50
+        },
+        "character": {
+          "recall": 0.3923076923076923,
+          "expectedTerms": 130
+        },
+        "element": {
+          "recall": 0.5,
+          "expectedTerms": 20
+        }
+      }
+    }
+  },
+  "tokens": {
+    "S2": {
+      "run1": {
+        "promptMedian": 1546,
+        "evalMedian": 240
+      },
+      "run2": {
+        "promptMedian": 1962.5,
+        "evalMedian": 324
+      }
+    },
+    "S3": {
+      "run1": {
+        "promptMedian": 3017,
+        "evalMedian": 187
+      },
+      "run2": {
+        "promptMedian": 3062,
+        "evalMedian": 190
+      }
+    },
+    "S4": {
+      "run1": {
+        "promptMedian": 3280.5,
+        "evalMedian": 317
+      },
+      "run2": {
+        "promptMedian": 3324,
+        "evalMedian": 311
+      }
+    },
+    "S5": {
+      "run1": {
+        "promptMedian": 3543,
+        "evalMedian": 307
+      },
+      "run2": {
+        "promptMedian": 3620.5,
+        "evalMedian": 305
+      }
+    },
+    "S6": {
+      "run1": {
+        "promptMedian": 770,
+        "evalMedian": 233
+      },
+      "run2": {
+        "promptMedian": 771,
+        "evalMedian": 234
+      }
+    }
+  },
+  "caseStudy": {
+    "promptId": "d01",
+    "rep": 2,
+    "seed": 1002,
+    "expected": [
+      "acid",
+      "glitchy",
+      "bass"
+    ],
+    "stages": [
+      {
+        "stage": "S0",
+        "errorClass": "unknown_function",
+        "errorDetail": "strudel is not defined",
+        "executes": false,
+        "tagsFromCode": [],
+        "f1Code": null,
+        "selectedIds": null,
+        "latencyMs": 24266.26783300005,
+        "codeLines": 34
+      },
+      {
+        "stage": "S1",
+        "errorClass": "syntax",
+        "errorDetail": "Unexpected token (29:42)",
+        "executes": false,
+        "tagsFromCode": [],
+        "f1Code": null,
+        "selectedIds": null,
+        "latencyMs": 53456.92650000006,
+        "codeLines": 29
+      },
+      {
+        "stage": "S2",
+        "errorClass": null,
+        "errorDetail": null,
+        "executes": true,
+        "tagsFromCode": [
+          "acid",
+          "bass",
+          "dark",
+          "driving",
+          "gritty",
+          "hats",
+          "hypnotic",
+          "kick",
+          "lead",
+          "sub"
+        ],
+        "f1Code": 0.30769230769230765,
+        "selectedIds": null,
+        "latencyMs": 18474.5,
+        "codeLines": 5
+      },
+      {
+        "stage": "S3",
+        "errorClass": null,
+        "errorDetail": null,
+        "executes": true,
+        "tagsFromCode": [
+          "acid",
+          "bass",
+          "dark",
+          "driving",
+          "glitchy",
+          "hats",
+          "kick",
+          "lead",
+          "sub"
+        ],
+        "f1Code": 0.5,
+        "selectedIds": [
+          "drums_acid_sparse_tick",
+          "bass_acid_303_sweep_run",
+          "melody_acid_glitch_bubbles"
+        ],
+        "latencyMs": 22215.091625000117,
+        "codeLines": 8
+      },
+      {
+        "stage": "S4",
+        "errorClass": null,
+        "errorDetail": null,
+        "executes": true,
+        "tagsFromCode": [
+          "acid",
+          "bass",
+          "dark",
+          "dense",
+          "driving",
+          "gritty",
+          "hats",
+          "hypnotic",
+          "kick",
+          "lead",
+          "sub"
+        ],
+        "f1Code": 0.28571428571428575,
+        "selectedIds": [
+          "drums_acid_sparse_tick",
+          "bass_acid_gritty_square",
+          "melody_industrial_grinder"
+        ],
+        "latencyMs": 26438.29125000001,
+        "codeLines": 8
+      },
+      {
+        "stage": "S5",
+        "errorClass": null,
+        "errorDetail": null,
+        "executes": true,
+        "tagsFromCode": [
+          "acid",
+          "bass",
+          "dark",
+          "dense",
+          "driving",
+          "hats",
+          "hypnotic",
+          "kick",
+          "lead",
+          "sub"
+        ],
+        "f1Code": 0.30769230769230765,
+        "selectedIds": [
+          "drums_acid_sparse_tick",
+          "bass_acid_303_sweep_run",
+          "melody_acid_slide_acid"
+        ],
+        "latencyMs": 32200.165291999932,
+        "codeLines": 8
+      },
+      {
+        "stage": "S6",
+        "errorClass": null,
+        "errorDetail": null,
+        "executes": true,
+        "tagsFromCode": [
+          "bass",
+          "chords",
+          "clap",
+          "dark",
+          "dense",
+          "detroit",
+          "hats",
+          "hypnotic",
+          "kick",
+          "lead",
+          "peak-time",
+          "sub",
+          "warm"
+        ],
+        "f1Code": 0.125,
+        "selectedIds": null,
+        "latencyMs": 12868.930958000012,
+        "codeLines": 10
+      }
+    ]
+  }
+}

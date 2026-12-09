@@ -16,6 +16,9 @@ import { TECHNO_BASS } from '../../src/library/techno/bass.js';
 import { TECHNO_MELODY } from '../../src/library/techno/melody.js';
 import { loadCorpus } from '../corpus/corpus.js';
 import { selectionBaselines } from '../library/baselines.js';
+import { rankPatternsByIntent } from '../../src/promptEngine.js';
+import { retrieveGraph, rankWithGraph } from '../graph/graphRag.js';
+import { TRACK_PILLARS } from '../stages/common.js';
 
 const R = 'eval/results/';
 const RUN1 = `${R}full-2026-11-08.jsonl`;
@@ -196,6 +199,109 @@ write('fallbeispiel-repl.tex', [
   '\\providecommand{\\fallbeispielRepl}[2]{\\href{https://strudel.cc/\\#\\csname fallbeispielReplCode#1\\endcsname}{#2}}',
   ...replRuns.map(r => `\\expandafter\\def\\csname fallbeispielReplCode${r.stage}\\endcsname{${Buffer.from(r.code, 'utf8').toString('base64')}}`),
 ].join('\n'));
+
+// ---------- checks for the discussion chapter (iteration 2, no model calls) ----------
+// Catalogs are not stored in the run files; they are recomputed with the frozen ranking code, as in
+// eval/library/catalogWidth.mjs. S3/S4: top-k of rankPatternsByIntent; S5: graph rerank (rankWithGraph).
+const CATALOG = 8;
+const promptText = new Map(loadCorpus().prompts.map(p => [p.id, p.text]));
+const catalogsOf = r => {
+  const retrieval = r.stage === 'S5' ? retrieveGraph(promptText.get(r.promptId), r.intent) : null;
+  return TRACK_PILLARS.map(pillar => (retrieval
+    ? rankWithGraph(pillar, retrieval, r.intent, CATALOG)
+    : rankPatternsByIntent(pillar, r.intent).slice(0, CATALOG).map(x => x.pattern)));
+};
+const perPromptMedian = (rs, value) => {
+  const by = new Map();
+  for (const r of rs) { const v = value(r); if (Number.isFinite(v)) (by.get(r.promptId) ?? by.set(r.promptId, []).get(r.promptId)).push(v); }
+  return promptIds.map(id => (by.has(id) ? mean(by.get(id)) : NaN));
+};
+const ciOf = xs => ({ ...bootstrapCI(xs.filter(Number.isFinite), median, BOOTSTRAP), estimate: median(xs.filter(Number.isFinite)) });
+const discussion = {};
+
+// B. Does the model pick better than chance among the candidates it was shown?
+//    random = exact expectation of a uniform pick per pillar inside the shown catalog (pattern-tag F1),
+//    top1 = always rank 1, achieved = the model's pick. Paired per prompt (achieved − random).
+discussion.pickVsCatalogChance = {};
+for (const s of SELECTION) {
+  const rs = run2.filter(r => r.stage === s && r.intent && r.expected?.length && Array.isArray(r.selectedIds));
+  const cache = new Map(rs.map(r => [r, catalogsOf(r)]));
+  const random = r => selectionBaselines(r.expected, cache.get(r).map(c => c.map(p => tagsForPatternIds([p.id])))).random.f1;
+  const top1 = r => prf1(r.expected, tagsForPatternIds(cache.get(r).map(c => c[0].id))).f1;
+  const achievedF1 = r => prf1(r.expected, tagsForPatternIds(r.selectedIds)).f1;
+  const a = perPromptMedian(rs, achievedF1), rnd = perPromptMedian(rs, random), t1 = perPromptMedian(rs, top1);
+  discussion.pickVsCatalogChance[s] = {
+    runs: rs.length,
+    achieved: ciOf(a), randomInCatalog: ciOf(rnd), alwaysRank1: ciOf(t1),
+    pairedAchievedMinusRandom: pairedDiffCI(rnd, a, median, BOOTSTRAP),
+    pairedAchievedMinusRank1: pairedDiffCI(t1, a, median, BOOTSTRAP),
+  };
+}
+
+// C. Precision and recall of the main measure (code lexicon) per stage, plus what the lexicon finds
+//    that was not expected (by vocabulary kind).
+discussion.codeLexiconPR = {};
+for (const s of ['S2', ...SELECTION, 'S6']) {
+  const rs = run2.filter(r => r.stage === s && r.executes && r.expected?.length);
+  const extraKinds = { subgenre: 0, character: 0, element: 0 };
+  for (const r of rs) for (const t of r.tagsFromCode) if (!r.expected.includes(t)) extraKinds[kindOf(t)]++;
+  discussion.codeLexiconPR[s] = {
+    runs: rs.length,
+    precision: ciOf(perPromptMedian(rs, r => prf1(r.expected, r.tagsFromCode).precision)),
+    recall: ciOf(perPromptMedian(rs, r => prf1(r.expected, r.tagsFromCode).recall)),
+    f1: ciOf(perPromptMedian(rs, r => prf1(r.expected, r.tagsFromCode).f1)),
+    termsFromCodeMeanPerRun: mean(rs.map(r => r.tagsFromCode.length)),
+    expectedMeanPerRun: mean(rs.map(r => r.expected.length)),
+    unexpectedTermsPerRunByKind: Object.fromEntries(Object.entries(extraKinds).map(([k, n]) => [k, n / rs.length])),
+  };
+}
+
+// D. What does the knowledge graph change between S4 and S5? Same prompt, repetition and seed.
+{
+  const key = r => `${r.promptId}|${r.rep}`;
+  const s4 = new Map(run2.filter(r => r.stage === 'S4').map(r => [key(r), r]));
+  const s3 = new Map(run2.filter(r => r.stage === 'S3').map(r => [key(r), r]));
+  const s5 = run2.filter(r => r.stage === 'S5');
+  const pairs = s5.map(r => [s4.get(key(r)), r]).filter(([a, b]) => a?.intent && b?.intent);
+  let sameIntent = 0, graphSeeded = 0, pillars = 0, setDiff = 0, orderDiff = 0, top1Diff = 0, pickDiff = 0, picks = 0;
+  for (const [a, b] of pairs) {
+    if (JSON.stringify(a.intent) === JSON.stringify(b.intent)) sameIntent++;
+    const retrieval = retrieveGraph(promptText.get(b.promptId), b.intent);
+    if (retrieval.bands.length) graphSeeded++;
+    // Catalog S5 would have shown vs. S4's catalog for the SAME intent (isolates the graph rerank).
+    const c4 = TRACK_PILLARS.map(p => rankPatternsByIntent(p, b.intent).slice(0, CATALOG).map(x => x.pattern.id));
+    const c5 = catalogsOf(b).map(c => c.map(p => p.id));
+    c4.forEach((ids, i) => {
+      pillars++;
+      const ids5 = c5[i];
+      if (ids.some(id => !ids5.includes(id))) setDiff++;
+      if (ids.join() !== ids5.join()) orderDiff++;
+      if (ids[0] !== ids5[0]) top1Diff++;
+    });
+    if (Array.isArray(a.selectedIds) && Array.isArray(b.selectedIds)) {
+      a.selectedIds.forEach((id, i) => { picks++; if (id !== b.selectedIds[i]) pickDiff++; });
+    }
+  }
+  // Reference: how often do picks differ between S3 and S4 (other mechanism, same seed)?
+  let ref = 0, refN = 0;
+  for (const r of run2.filter(x => x.stage === 'S4' && Array.isArray(x.selectedIds))) {
+    const o = s3.get(key(r));
+    if (!Array.isArray(o?.selectedIds)) continue;
+    r.selectedIds.forEach((id, i) => { refN++; if (id !== o.selectedIds[i]) ref++; });
+  }
+  discussion.graphEffectS4toS5 = {
+    pairedRuns: pairs.length,
+    shareSameIntent: sameIntent / pairs.length,
+    shareRunsGraphSeeded: graphSeeded / pairs.length,
+    catalogPillars: pillars,
+    shareCatalogOtherPatterns: setDiff / pillars,
+    shareCatalogOtherOrder: orderDiff / pillars,
+    shareCatalogOtherRank1: top1Diff / pillars,
+    sharePicksDifferentS4vsS5: pickDiff / picks,
+    sharePicksDifferentS3vsS4: ref / refN,
+  };
+}
+report.discussion = discussion;
 
 writeFileSync(`${R}thesis-report.json`, JSON.stringify(report, null, 2) + '\n');
 

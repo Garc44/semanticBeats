@@ -968,5 +968,261 @@
       "S5": "https://strudel.cc/#c3RhY2soCihzdGFjaygKICBzKCJiZCB+IH4gfiBiZCB+IH4gfiBiZCB+IH4gfiBiZCB+IGJkIH4iKS5iYW5rKCJSb2xhbmRUUjkwOSIpLnNoYXBlKDAuMjUpLmxwZig2MDApLmdhaW4oMS4xKSwKICBzKCJ+IH4gaGggfiIpLmJhbmsoIlJvbGFuZFRSOTA5IikuZmFzdCg0KS5ocGYoODAwMCkuZGVjYXkoMC4wNSkuZ2FpbigwLjUpCikpLmdhaW4oMC44KSwKKG5vdGUoImMyIGMyIGMzIGMyIGViMiBjMiBbYzIgYzNdIGcxIikucygic2F3dG9vdGgiKS5scGYoc2luZS5zbG93KDgpLnJhbmdlKDMwMCwgMTgwMCkpLmxwcSgxOCkuZGVjYXkoMC4xMikuc3VzdGFpbigwKS5zaGFwZSgwLjIpKS5nYWluKDAuNyksCihub3RlKCJbZTIgfiBmMiBlMl0gW34gZTMgfiBnMl0gW2UyIGYyIH4gZTJdIFtiMiB+IGUyIH5dIikucygic3F1YXJlIikuZGVjYXkoMC4xNCkuc3VzdGFpbigwLjA1KS5scGYoc2F3LnNsb3coMTYpLnJhbmdlKDI1MCwgMjAwMCkpLmxwcSgxNCkucm9vbSgwLjI1KSkuZ2FpbigwLjUpCik=",
       "S6": "https://strudel.cc/#c2V0Y3BtKDEzMi80KQoKc3RhY2soCiAgcygiYmQqNCIpLmJhbmsoIlJvbGFuZFRSOTA5IiksCiAgcygiaGggfiBoaCB+IH4gaGggfiBoaCB+IH4gaGggfiBoaCB+IH4gaGgiKS5iYW5rKCJSb2xhbmRUUjkwOSIpLmdhaW4ocGVybGluLnJhbmdlKDAuMywgMC41KSksCiAgcygifiB+IH4gfiB+IH4gfiB+IH4gfiB+IG9oIH4gfiB+IG9oIikuYmFuaygiUm9sYW5kVFI5MDkiKS5nYWluKDAuMyksCiAgcygifiB+IH4gY3AgfiB+IH4gfiB+IH4gfiB+IH4gY3AgfiB+IikuYmFuaygiUm9sYW5kVFI5MDkiKS5nYWluKDAuNTUpLnJvb20oMC4xNSksCiAgbigiPFt+IH4gfiAyIH4gfiB+IDIgfiB+IH4gNCB+IDQgfiA0XSBbfiB+IH4gMiB+IH4gfiAyIH4gfiB+IDQgfiA0IH4gNF0gW34gfiB+IDIgfiB+IH4gMiB+IH4gfiA0IH4gNCB+IDRdIFt+IH4gfiAyIH4gfiB+IDIgfiB+IH4gNSB+IDQgfiA0XT4iKS5zY2FsZSgiQzE6bWlub3IiKS5zKCJzcXVhcmUiKS5scGYoc2luZS5yYW5nZSg0MTAsIDgwMCkuc2xvdyg4KSkubHBxKDUpLmRlY2F5KDAuMTYpLnN1c3RhaW4oMC4yKS5nYWluKDAuNzUpLAogIG4oIn4gfiB+IH4gfiBbMCwyLDRdIH4gfiB+IH4gfiB+IFswLDIsNF0gfiB+IFswLDIsNF0iKS5zY2FsZSgiQzM6bWlub3IiKS5zKCJzcXVhcmUiKS5scGYoMTYwMCkuZGVjYXkoMC4xMikuc3VzdGFpbigwKS5nYWluKDAuMykucm9vbSgwLjIpCik="
     }
+  },
+  "discussion": {
+    "pickVsCatalogChance": {
+      "S3": {
+        "runs": 390,
+        "achieved": {
+          "estimate": 0.20087024087024088,
+          "lower": 0.17485716897481604,
+          "upper": 0.2712454212454212,
+          "n": 39
+        },
+        "randomInCatalog": {
+          "estimate": 0.18941574405509684,
+          "lower": 0.15537330813764547,
+          "upper": 0.2474601489643431,
+          "n": 39
+        },
+        "alwaysRank1": {
+          "estimate": 0.20166666666666666,
+          "lower": 0.17411477411477416,
+          "upper": 0.2553846153846154,
+          "n": 39
+        },
+        "pairedAchievedMinusRandom": {
+          "estimate": 0.016770177944985615,
+          "lower": 0.006401594983855258,
+          "upper": 0.0509070819685708,
+          "n": 39
+        },
+        "pairedAchievedMinusRank1": {
+          "estimate": 0.003543123543123583,
+          "lower": -0.014468864468864473,
+          "upper": 0.039999999999999994,
+          "n": 39
+        }
+      },
+      "S4": {
+        "runs": 390,
+        "achieved": {
+          "estimate": 0.19645251807016514,
+          "lower": 0.1816300366300366,
+          "upper": 0.265,
+          "n": 39
+        },
+        "randomInCatalog": {
+          "estimate": 0.18941574405509684,
+          "lower": 0.15537330813764547,
+          "upper": 0.2474601489643431,
+          "n": 39
+        },
+        "alwaysRank1": {
+          "estimate": 0.20166666666666666,
+          "lower": 0.17411477411477416,
+          "upper": 0.2553846153846154,
+          "n": 39
+        },
+        "pairedAchievedMinusRandom": {
+          "estimate": 0.03509891935818227,
+          "lower": 0.016638463692403793,
+          "upper": 0.05297189378100434,
+          "n": 39
+        },
+        "pairedAchievedMinusRank1": {
+          "estimate": 0.006620046620046616,
+          "lower": -0.0046153846153846045,
+          "upper": 0.015885225885225868,
+          "n": 39
+        }
+      },
+      "S5": {
+        "runs": 390,
+        "achieved": {
+          "estimate": 0.2188888888888889,
+          "lower": 0.1919191919191919,
+          "upper": 0.2688095238095238,
+          "n": 39
+        },
+        "randomInCatalog": {
+          "estimate": 0.19131887073087794,
+          "lower": 0.17336153630759624,
+          "upper": 0.23721715898822998,
+          "n": 39
+        },
+        "alwaysRank1": {
+          "estimate": 0.21317226890756302,
+          "lower": 0.18470862470862476,
+          "upper": 0.2553846153846154,
+          "n": 39
+        },
+        "pairedAchievedMinusRandom": {
+          "estimate": 0.027004880587140817,
+          "lower": 0.013533485809949009,
+          "upper": 0.054265571092361964,
+          "n": 39
+        },
+        "pairedAchievedMinusRank1": {
+          "estimate": -0.0003968253968254509,
+          "lower": -0.016904761904761922,
+          "upper": 0.01601898101898097,
+          "n": 39
+        }
+      }
+    },
+    "codeLexiconPR": {
+      "S2": {
+        "runs": 332,
+        "precision": {
+          "estimate": 0.11519215352548687,
+          "lower": 0.08951418951418952,
+          "upper": 0.16031468531468532,
+          "n": 38
+        },
+        "recall": {
+          "estimate": 0.49999999999999994,
+          "lower": 0.2777777777777778,
+          "upper": 0.5777777777777777,
+          "n": 38
+        },
+        "f1": {
+          "estimate": 0.17376262626262629,
+          "lower": 0.13582066082066083,
+          "upper": 0.23675657675657674,
+          "n": 38
+        },
+        "termsFromCodeMeanPerRun": 8.421686746987952,
+        "expectedMeanPerRun": 2.394578313253012,
+        "unexpectedTermsPerRunByKind": {
+          "subgenre": 0.7951807228915663,
+          "character": 2.575301204819277,
+          "element": 4.039156626506024
+        }
+      },
+      "S3": {
+        "runs": 390,
+        "precision": {
+          "estimate": 0.11270562770562771,
+          "lower": 0.085,
+          "upper": 0.13444805194805196,
+          "n": 39
+        },
+        "recall": {
+          "estimate": 0.4,
+          "lower": 0.30000000000000004,
+          "upper": 0.6,
+          "n": 39
+        },
+        "f1": {
+          "estimate": 0.166986346986347,
+          "lower": 0.13538461538461538,
+          "upper": 0.23055555555555557,
+          "n": 39
+        },
+        "termsFromCodeMeanPerRun": 9.430769230769231,
+        "expectedMeanPerRun": 2.3846153846153846,
+        "unexpectedTermsPerRunByKind": {
+          "subgenre": 0.7923076923076923,
+          "character": 3.076923076923077,
+          "element": 4.515384615384615
+        }
+      },
+      "S4": {
+        "runs": 390,
+        "precision": {
+          "estimate": 0.11106893106893105,
+          "lower": 0.09571289821289822,
+          "upper": 0.1325396825396825,
+          "n": 39
+        },
+        "recall": {
+          "estimate": 0.45,
+          "lower": 0.33333333333333337,
+          "upper": 0.6,
+          "n": 39
+        },
+        "f1": {
+          "estimate": 0.16733932733932733,
+          "lower": 0.14460539460539462,
+          "upper": 0.2261111111111111,
+          "n": 39
+        },
+        "termsFromCodeMeanPerRun": 9.37948717948718,
+        "expectedMeanPerRun": 2.3846153846153846,
+        "unexpectedTermsPerRunByKind": {
+          "subgenre": 0.8333333333333334,
+          "character": 3.0487179487179485,
+          "element": 4.453846153846154
+        }
+      },
+      "S5": {
+        "runs": 390,
+        "precision": {
+          "estimate": 0.10118797868797869,
+          "lower": 0.08566849816849817,
+          "upper": 0.12289682539682541,
+          "n": 39
+        },
+        "recall": {
+          "estimate": 0.4,
+          "lower": 0.3,
+          "upper": 0.5666666666666667,
+          "n": 39
+        },
+        "f1": {
+          "estimate": 0.1641025641025641,
+          "lower": 0.13577985739750445,
+          "upper": 0.20343434343434347,
+          "n": 39
+        },
+        "termsFromCodeMeanPerRun": 9.528205128205128,
+        "expectedMeanPerRun": 2.3846153846153846,
+        "unexpectedTermsPerRunByKind": {
+          "subgenre": 0.823076923076923,
+          "character": 3.141025641025641,
+          "element": 4.538461538461538
+        }
+      },
+      "S6": {
+        "runs": 390,
+        "precision": {
+          "estimate": 0.08102064602064601,
+          "lower": 0.07252747252747252,
+          "upper": 0.12210178710178712,
+          "n": 39
+        },
+        "recall": {
+          "estimate": 0.5,
+          "lower": 0.33333333333333337,
+          "upper": 0.6666666666666667,
+          "n": 39
+        },
+        "f1": {
+          "estimate": 0.13505494505494506,
+          "lower": 0.1270798319327731,
+          "upper": 0.19324175824175824,
+          "n": 39
+        },
+        "termsFromCodeMeanPerRun": 12.982051282051282,
+        "expectedMeanPerRun": 2.3846153846153846,
+        "unexpectedTermsPerRunByKind": {
+          "subgenre": 2.3333333333333335,
+          "character": 3.1205128205128205,
+          "element": 6.243589743589744
+        }
+      }
+    },
+    "graphEffectS4toS5": {
+      "pairedRuns": 400,
+      "shareSameIntent": 1,
+      "shareRunsGraphSeeded": 0.465,
+      "catalogPillars": 1200,
+      "shareCatalogOtherPatterns": 0.17916666666666667,
+      "shareCatalogOtherOrder": 0.26666666666666666,
+      "shareCatalogOtherRank1": 0.0875,
+      "sharePicksDifferentS4vsS5": 0.4425,
+      "sharePicksDifferentS3vsS4": 0.4425
+    }
   }
 }

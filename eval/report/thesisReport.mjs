@@ -185,6 +185,18 @@ report.caseStudy = {
 };
 for (const r of caseRuns) writeFileSync(join(OUT, `fallbeispiel-${r.stage.toLowerCase()}.js`), `${r.code ?? ''}\n`);
 
+// Links that open a valid case-study run in the Strudel REPL. The REPL reads the URL fragment with
+// hash2code = base64ToUnicode(decodeURIComponent(fragment)) (@strudel/core util.mjs); plain base64
+// survives decodeURIComponent unchanged, so the fragment carries no % (safe inside \href).
+// Usage in the chapter: \fallbeispielRepl{S3}{link text}
+const replRuns = caseRuns.filter(r => r.errorClass === null && r.code);
+report.caseStudy.replLinks = Object.fromEntries(replRuns.map(r =>
+  [r.stage, `https://strudel.cc/#${Buffer.from(r.code, 'utf8').toString('base64')}`]));
+write('fallbeispiel-repl.tex', [
+  '\\providecommand{\\fallbeispielRepl}[2]{\\href{https://strudel.cc/\\#\\csname fallbeispielReplCode#1\\endcsname}{#2}}',
+  ...replRuns.map(r => `\\expandafter\\def\\csname fallbeispielReplCode${r.stage}\\endcsname{${Buffer.from(r.code, 'utf8').toString('base64')}}`),
+].join('\n'));
+
 writeFileSync(`${R}thesis-report.json`, JSON.stringify(report, null, 2) + '\n');
 
 // =================== LaTeX table bodies ===================

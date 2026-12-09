@@ -518,5 +518,40 @@ write('katalogbreite.tex', [
   '\\end{tabular}',
 ].join('\n'));
 
+// Discussion checks as tables. B: model's pick against chance and rank 1 inside the shown catalog
+// (pattern-tag fidelity), with the ceiling of the shown catalog (catalog-width.json, width 8).
+{
+  const pv = report.discussion.pickVsCatalogChance;
+  write('wahl-katalog.tex', [
+    '\\begin{tabular}{@{}l c c c c c l@{}}',
+    '\\toprule',
+    ' & \\multicolumn{2}{c}{Zufall} & & & & \\\\',
+    '\\cmidrule(lr){2-3}',
+    'Stufe & Bibliothek & Katalog & Platz~1 & erreicht & Obergrenze & $\\Delta$ erreicht $-$ Zufall (Katalog) \\\\',
+    '\\midrule',
+    ...SELECTION.map(s => {
+      const x = pv[s];
+      const d = x.pairedAchievedMinusRandom;
+      return `${s} & ${num(b2.all.randomMedian)} & ${num(x.randomInCatalog.estimate)} & ${num(x.alwaysRank1.estimate)} & ${num(x.achieved.estimate)} & ${num(WIDTH.stages[s].perWidth[String(CATALOG)].ceilingF1.medianPrompts)} & ${num(d.estimate)} ${ciStr(d)} \\\\`;
+    }),
+    '\\bottomrule',
+    '\\end{tabular}',
+  ].join('\n'));
+  // C. Precision and recall of the code lexicon per stage.
+  const pr = report.discussion.codeLexiconPR;
+  write('precision-recall.tex', [
+    '\\begin{tabular}{@{}l c c c c c@{}}',
+    '\\toprule',
+    'Stufe & Precision & Recall & Treue & Begriffe je Lauf & davon unerwartete Unterarten \\\\',
+    '\\midrule',
+    ...['S2', ...SELECTION, 'S6'].map(s => {
+      const x = pr[s];
+      return `${s} & ${num(x.precision.estimate)} & ${num(x.recall.estimate)} & ${num(x.f1.estimate)} & ${num(x.termsFromCodeMeanPerRun, 1)} & ${num(x.unexpectedTermsPerRunByKind.subgenre, 1)} \\\\`;
+    }),
+    '\\bottomrule',
+    '\\end{tabular}',
+  ].join('\n'));
+}
+
 console.log(JSON.stringify({ rules: report.iterations.rules, pilotRun2: report.pilotRun2, baselines: { v1: report.baselines.libraryV1.all, v2: b2.all } }, null, 2));
 console.log(`tables written to ${OUT}`);

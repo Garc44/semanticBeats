@@ -191,13 +191,23 @@ for (const r of caseRuns) writeFileSync(join(OUT, `fallbeispiel-${r.stage.toLowe
 // Links that open a valid case-study run in the Strudel REPL. The REPL reads the URL fragment with
 // hash2code = base64ToUnicode(decodeURIComponent(fragment)) (@strudel/core util.mjs); plain base64
 // survives decodeURIComponent unchanged, so the fragment carries no % (safe inside \href).
-// Usage in the chapter: \fallbeispielRepl{S3}{link text}
+// Usage in the chapter: \fallbeispielRepl{S3}{link text} (whole run) and \bausteinRepl{<pattern id>}{link text}
+// (one library pattern alone, for every pattern the case study picked in S3-S5). \replStil styles the link
+// text; the thesis defines it in macros.tex, the fallback here leaves the text unchanged.
+const b64 = code => Buffer.from(code, 'utf8').toString('base64');
 const replRuns = caseRuns.filter(r => r.errorClass === null && r.code);
-report.caseStudy.replLinks = Object.fromEntries(replRuns.map(r =>
-  [r.stage, `https://strudel.cc/#${Buffer.from(r.code, 'utf8').toString('base64')}`]));
+const replStages = new Set(replRuns.map(r => r.stage));
+report.caseStudy.replLinks = Object.fromEntries(replRuns.map(r => [r.stage, `https://strudel.cc/#${b64(r.code)}`]));
+const LIB_BY_ID = new Map([...TECHNO_DRUMS, ...TECHNO_BASS, ...TECHNO_MELODY].map(p => [p.id, p]));
+const casePatternIds = [...new Set(caseRuns.flatMap(r => r.selectedIds ?? []))].sort();
+for (const id of casePatternIds) if (!LIB_BY_ID.has(id)) throw new Error(`case-study pattern ${id} not in library`);
+report.caseStudy.patternLinks = Object.fromEntries(casePatternIds.map(id => [id, `https://strudel.cc/#${b64(LIB_BY_ID.get(id).code)}`]));
 write('fallbeispiel-repl.tex', [
-  '\\providecommand{\\fallbeispielRepl}[2]{\\href{https://strudel.cc/\\#\\csname fallbeispielReplCode#1\\endcsname}{#2}}',
-  ...replRuns.map(r => `\\expandafter\\def\\csname fallbeispielReplCode${r.stage}\\endcsname{${Buffer.from(r.code, 'utf8').toString('base64')}}`),
+  '\\providecommand{\\replStil}[1]{#1}',
+  '\\providecommand{\\fallbeispielRepl}[2]{\\href{https://strudel.cc/\\#\\csname fallbeispielReplCode#1\\endcsname}{\\replStil{#2}}}',
+  '\\providecommand{\\bausteinRepl}[2]{\\href{https://strudel.cc/\\#\\csname bausteinReplCode#1\\endcsname}{\\replStil{#2}}}',
+  ...replRuns.map(r => `\\expandafter\\def\\csname fallbeispielReplCode${r.stage}\\endcsname{${b64(r.code)}}`),
+  ...casePatternIds.map(id => `\\expandafter\\def\\csname bausteinReplCode${id}\\endcsname{${b64(LIB_BY_ID.get(id).code)}}`),
 ].join('\n'));
 
 // ---------- checks for the discussion chapter (iteration 2, no model calls) ----------
@@ -315,7 +325,7 @@ write('fallbeispiel.tex', [
   'Stufe & Prüfkette & erkannte Begriffe (Code-Lexikon) & Treue & Zeit (s) \\\\',
   '\\midrule',
   ...report.caseStudy.stages.map(s =>
-    `${s.stage} & ${s.errorClass ? ERR_DE[s.errorClass] ?? tex(s.errorClass) : 'gültig'} & ${s.executes ? tex(s.tagsFromCode.join(', ') || '--') : '--'} & ${s.f1Code === null ? '--' : num(s.f1Code)} & ${sec(s.latencyMs)} \\\\`),
+    `${replStages.has(s.stage) ? `\\fallbeispielRepl{${s.stage}}{${s.stage}}` : s.stage} & ${s.errorClass ? ERR_DE[s.errorClass] ?? tex(s.errorClass) : 'gültig'} & ${s.executes ? tex(s.tagsFromCode.join(', ') || '--') : '--'} & ${s.f1Code === null ? '--' : num(s.f1Code)} & ${sec(s.latencyMs)} \\\\`),
   '\\bottomrule',
   '\\end{tabularx}',
 ].join('\n'));

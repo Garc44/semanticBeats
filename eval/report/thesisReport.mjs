@@ -619,9 +619,9 @@ write('katalogbreite.tex', [
   write('wahl-katalog.tex', [
     '\\begin{tabular}{@{}l c c c c c l c@{}}',
     '\\toprule',
-    ' & \\multicolumn{2}{c}{Zufall} & & & & & Wahl auf \\\\',
+    ' & \\multicolumn{2}{c}{Zufall} & stets & & & $\\Delta$ erreicht $-$ & Wahl auf \\\\',
     '\\cmidrule(lr){2-3}',
-    'Stufe & Bibliothek & Katalog & stets Platz~1 & erreicht & Obergrenze & $\\Delta$ erreicht $-$ Zufall (Katalog) & Platz~1 (Anteil) \\\\',
+    'Stufe & Bibliothek & Katalog & Platz~1 & erreicht & Obergrenze & Zufall (Katalog) & Platz~1 \\\\',
     '\\midrule',
     ...SELECTION.map(s => {
       const x = pv[s];

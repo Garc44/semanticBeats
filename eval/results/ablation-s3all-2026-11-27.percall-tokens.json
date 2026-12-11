@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-11T09:17:32.562Z",
+  "source": "eval/results/ablation-s3all-2026-11-27.jsonl",
+  "ollamaVersion": "0.40.16",
+  "model": "qwen2.5:7b",
+  "contextLength": 4096,
+  "maxPerCallPromptTokens": 3481,
+  "checked": [
+    {
+      "promptId": "s02",
+      "rep": 5,
+      "seed": 1005,
+      "recordedPromptTokens": 9934,
+      "rerunPromptTokens": 9934,
+      "perCallPromptTokens": [
+        291,
+        3402,
+        3481,
+        2760
+      ],
+      "samePicksAsRecorded": false
+    },
+    {
+      "promptId": "s02",
+      "rep": 0,
+      "seed": 1000,
+      "recordedPromptTokens": 9927,
+      "rerunPromptTokens": 9927,
+      "perCallPromptTokens": [
+        291,
+        3398,
+        3478,
+        2760
+      ],
+      "samePicksAsRecorded": true
+    },
+    {
+      "promptId": "s02",
+      "rep": 6,
+      "seed": 1006,
+      "recordedPromptTokens": 9925,
+      "rerunPromptTokens": 9925,
+      "perCallPromptTokens": [
+        291,
+        3398,
+        3477,
+        2759
+      ],
+      "samePicksAsRecorded": true
+    }
+  ]
+}

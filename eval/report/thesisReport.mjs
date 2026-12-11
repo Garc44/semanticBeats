@@ -29,6 +29,10 @@ const WIDTH = JSON.parse(readFileSync(`${R}full-lib2-2026-11-18.catalog-width.js
 const META2 = JSON.parse(readFileSync(`${RUN2}.meta.json`, 'utf8'));
 const ABL = `${R}ablation-s3all-2026-11-27.jsonl`;
 const META_ABL = JSON.parse(readFileSync(`${ABL}.meta.json`, 'utf8'));
+// Per-call prompt tokens of the largest S3all runs (eval/scripts/s3allPerCallTokens.mjs, needs Ollama).
+const PERCALL = (({ contextLength, maxPerCallPromptTokens, ollamaVersion, checkedAt, checked }) =>
+  ({ contextLength, maxPerCallPromptTokens, ollamaVersion, checkedAt, runsChecked: checked.length }))(
+  JSON.parse(readFileSync(`${R}ablation-s3all-2026-11-27.percall-tokens.json`, 'utf8')));
 
 const outIdx = process.argv.indexOf('--out');
 if (outIdx < 0 || !process.argv[outIdx + 1]) { console.error('usage: --out <dir>'); process.exit(1); }
@@ -352,11 +356,17 @@ for (const s of ['S2', ...SELECTION, 'S6']) {
     validity: { S3: est(pp2, 'S3', 'validityRate'), S3all: est(ppA, 'S3all', 'validityRate'), diff: paired('validityRate') },
     f1Code: { S3: est(pp2, 'S3', 'f1Code'), S3all: est(ppA, 'S3all', 'f1Code'), diff: paired('f1Code') },
     f1PatternTags: { S3: est(pp2, 'S3', 'f1'), S3all: est(ppA, 'S3all', 'f1'), diff: paired('f1') },
-    latencyMedianMs: { S3: est(pp2, 'S3', 'latencyMedian'), S3all: est(ppA, 'S3all', 'latencyMedian'), diff: paired('latencyMedian') },
+    // Levels as in the stage table (median over all runs); Δ paired per prompt.
+    latencyMedianMs: { S3: median(s3.map(r => r.latencyMs)), S3all: median(abl.map(r => r.latencyMs)), diff: paired('latencyMedian') },
     promptTokens: {
-      S3: median(tokSeries(s3)), S3all: median(tokSeries(abl)),
+      S3: median(s3.map(r => r.llm.promptTokens)), S3all: median(abl.map(r => r.llm.promptTokens)),
       diff: pairedDiffCI(tokSeries(s3), tokSeries(abl), median, BOOTSTRAP),
       maxPerRunS3all: Math.max(...abl.map(r => r.llm.promptTokens)),
+      perCallCheck: PERCALL,
+    },
+    combinations: {
+      S3: median(combos(run2, 'S3')), S3all: median(combos(abl, 'S3all')),
+      diff: pairedDiffCI(combos(run2, 'S3'), combos(abl, 'S3all'), median, BOOTSTRAP),
     },
     pickRank: { S3: rankStats(s3), S3all: rankStats(abl) },
     sharePicksSameAsS3: same / n,
@@ -619,6 +629,7 @@ write('katalogbreite.tex', [
     row('Treue (Schlagworte der Bausteine)', ab.f1PatternTags),
     share('Wahl auf Platz~1 (Anteil)', 'shareRank1'),
     share(`Wahl unter den ersten ${CATALOG} (Anteil)`, 'shareTop8'),
+    row('Kombinationen je Beschreibung', ab.combinations, x => num(x, 1), 1, 1),
     row('Prompt-Token je Lauf', ab.promptTokens, x => num(x, 0), 1, 0),
     row('Zeit Median (s)', ab.latencyMedianMs, sec, 1000, 1),
     '\\bottomrule',

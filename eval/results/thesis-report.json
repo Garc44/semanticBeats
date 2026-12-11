@@ -1270,8 +1270,8 @@
         }
       },
       "latencyMedianMs": {
-        "S3": 22480.821010249667,
-        "S3all": 58499.56487499992,
+        "S3": 22728.150061999448,
+        "S3all": 58490.280499499815,
         "diff": {
           "estimate": 35620.9626562497,
           "lower": 35323.54910400044,
@@ -1280,15 +1280,32 @@
         }
       },
       "promptTokens": {
-        "S3": 3060.45,
-        "S3all": 9768.6,
+        "S3": 3062,
+        "S3all": 9771,
         "diff": {
           "estimate": 6714.1,
           "lower": 6702,
           "upper": 6718.300000000001,
           "n": 40
         },
-        "maxPerRunS3all": 9934
+        "maxPerRunS3all": 9934,
+        "perCallCheck": {
+          "contextLength": 4096,
+          "maxPerCallPromptTokens": 3481,
+          "ollamaVersion": "0.40.16",
+          "checkedAt": "2026-12-11T09:17:32.562Z",
+          "runsChecked": 3
+        }
+      },
+      "combinations": {
+        "S3": 7,
+        "S3all": 8.5,
+        "diff": {
+          "estimate": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 40
+        }
       },
       "pickRank": {
         "S3": {

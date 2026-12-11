@@ -2,7 +2,8 @@
   "generatedFrom": {
     "run1": "eval/results/full-2026-11-08.jsonl",
     "run2": "eval/results/full-lib2-2026-11-18.jsonl",
-    "catalogWidth": "eval/results/full-lib2-2026-11-18.catalog-width.json"
+    "catalogWidth": "eval/results/full-lib2-2026-11-18.catalog-width.json",
+    "ablationS3all": "eval/results/ablation-s3all-2026-11-27.jsonl"
   },
   "bootstrap": {
     "iterations": 10000,
@@ -1231,6 +1232,114 @@
       "shareCatalogOtherRank1": 0.0875,
       "sharePicksDifferentS4vsS5": 0.4425,
       "sharePicksDifferentS3vsS4": 0.4425
+    },
+    "ablationS3all": {
+      "file": "eval/results/ablation-s3all-2026-11-27.jsonl",
+      "gitCommit": "2c984e0facb91763da848c033a33ea4700fcd820",
+      "ollamaVersion": "0.40.16",
+      "runs": 400,
+      "pairedWith": "S3 of run 2 (same prompt, repetition, seed)",
+      "validity": {
+        "S3": 1,
+        "S3all": 1,
+        "diff": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0,
+          "n": 40
+        }
+      },
+      "f1Code": {
+        "S3": 0.166986346986347,
+        "S3all": 0.17094239094239097,
+        "diff": {
+          "estimate": 0.0005036630036630019,
+          "lower": 0,
+          "upper": 0.00970157293686702,
+          "n": 39
+        }
+      },
+      "f1PatternTags": {
+        "S3": 0.20087024087024088,
+        "S3all": 0.21094017094017098,
+        "diff": {
+          "estimate": 0.0010546642899583875,
+          "lower": -0.01110972360972362,
+          "upper": 0.015384615384615385,
+          "n": 39
+        }
+      },
+      "latencyMedianMs": {
+        "S3": 22480.821010249667,
+        "S3all": 58499.56487499992,
+        "diff": {
+          "estimate": 35620.9626562497,
+          "lower": 35323.54910400044,
+          "upper": 36272.46485400107,
+          "n": 40
+        }
+      },
+      "promptTokens": {
+        "S3": 3060.45,
+        "S3all": 9768.6,
+        "diff": {
+          "estimate": 6714.1,
+          "lower": 6702,
+          "upper": 6718.300000000001,
+          "n": 40
+        },
+        "maxPerRunS3all": 9934
+      },
+      "pickRank": {
+        "S3": {
+          "picks": 1200,
+          "rankMedian": 2,
+          "shareRank1": 0.37083333333333335,
+          "shareTop8": 1,
+          "rankMax": 8
+        },
+        "S3all": {
+          "picks": 1200,
+          "rankMedian": 3,
+          "shareRank1": 0.30333333333333334,
+          "shareTop8": 0.75,
+          "rankMax": 43
+        }
+      },
+      "sharePicksSameAsS3": 0.485,
+      "pickVsChance": {
+        "achieved": {
+          "estimate": 0.21094017094017098,
+          "lower": 0.1767424242424242,
+          "upper": 0.2609279609279609,
+          "n": 39
+        },
+        "randomInCatalog": {
+          "estimate": 0.12909809031881408,
+          "lower": 0.10808495323076076,
+          "upper": 0.17533727302241942,
+          "n": 39
+        },
+        "alwaysRank1": {
+          "estimate": 0.2027872127872128,
+          "lower": 0.17411477411477416,
+          "upper": 0.2553846153846154,
+          "n": 39
+        },
+        "ceiling": 0.5714285714285714,
+        "pairedAchievedMinusRandom": {
+          "estimate": 0.09150116068225939,
+          "lower": 0.023240909011216587,
+          "upper": 0.11031758480418757,
+          "n": 39
+        },
+        "pairedAchievedMinusRank1": {
+          "estimate": 0.004634254634254598,
+          "lower": -0.03387742975978272,
+          "upper": 0.032505827505827506,
+          "n": 39
+        }
+      }
     }
   }
 }

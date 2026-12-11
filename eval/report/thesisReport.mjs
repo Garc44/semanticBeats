@@ -27,6 +27,8 @@ const SUM1 = JSON.parse(readFileSync(`${R}full-2026-11-08.summary.json`, 'utf8')
 const SUM2 = JSON.parse(readFileSync(`${R}full-lib2-2026-11-18.summary.json`, 'utf8'));
 const WIDTH = JSON.parse(readFileSync(`${R}full-lib2-2026-11-18.catalog-width.json`, 'utf8'));
 const META2 = JSON.parse(readFileSync(`${RUN2}.meta.json`, 'utf8'));
+const ABL = `${R}ablation-s3all-2026-11-27.jsonl`;
+const META_ABL = JSON.parse(readFileSync(`${ABL}.meta.json`, 'utf8'));
 
 const outIdx = process.argv.indexOf('--out');
 if (outIdx < 0 || !process.argv[outIdx + 1]) { console.error('usage: --out <dir>'); process.exit(1); }
@@ -86,7 +88,7 @@ const mostFrequent = (runs, stage) => promptIds.map(id => {
 });
 
 const report = {
-  generatedFrom: { run1: RUN1, run2: RUN2, catalogWidth: `${R}full-lib2-2026-11-18.catalog-width.json` },
+  generatedFrom: { run1: RUN1, run2: RUN2, catalogWidth: `${R}full-lib2-2026-11-18.catalog-width.json`, ablationS3all: ABL },
   bootstrap: BOOTSTRAP,
 };
 
@@ -309,6 +311,61 @@ for (const s of ['S2', ...SELECTION, 'S6']) {
     shareCatalogOtherRank1: top1Diff / pillars,
     sharePicksDifferentS4vsS5: pickDiff / picks,
     sharePicksDifferentS3vsS4: ref / refN,
+  };
+}
+// E. Ablation S3all (whole pillar as catalog, same ranking order, same seeds) against S3 of run 2.
+//    Paired per prompt (S3all − S3). Pick rank = position of the chosen pattern in the full ranking
+//    rankPatternsByIntent(pillar, intent) of that run's own intent (1 = top).
+{
+  const abl = loadRuns([ABL]);
+  const ppA = perPrompt(abl, foreignPrompts(run2, BOOTSTRAP.seed));
+  const s3 = run2.filter(r => r.stage === 'S3');
+  const paired = (field, ppX = ppA, stageX = 'S3all') => pairedDiffCI(series(pp2, 'S3', field), series(ppX, stageX, field), median, BOOTSTRAP);
+  const est = (pp, stage, field) => median(series(pp, stage, field).filter(Number.isFinite));
+  const tokSeries = rs => perPromptMedian(rs, r => r.llm.promptTokens);
+  const ranksOf = rs => rs.filter(r => r.intent && Array.isArray(r.selectedIds)).flatMap(r =>
+    r.selectedIds.map((id, i) => rankPatternsByIntent(TRACK_PILLARS[i], r.intent).findIndex(x => x.pattern.id === id) + 1));
+  const rankStats = rs => {
+    const ks = ranksOf(rs);
+    if (ks.some(k => k < 1)) throw new Error('picked pattern missing from its ranking');
+    return { picks: ks.length, rankMedian: median(ks), shareRank1: ks.filter(k => k === 1).length / ks.length,
+      shareTop8: ks.filter(k => k <= CATALOG).length / ks.length, rankMax: Math.max(...ks) };
+  };
+  // Same pick as S3 (same prompt, repetition, seed), per pillar.
+  const s3By = new Map(s3.map(r => [`${r.promptId}|${r.rep}`, r]));
+  let same = 0, n = 0;
+  for (const r of abl) {
+    const o = s3By.get(`${r.promptId}|${r.rep}`);
+    if (!Array.isArray(r.selectedIds) || !Array.isArray(o?.selectedIds)) continue;
+    r.selectedIds.forEach((id, i) => { n++; if (id === o.selectedIds[i]) same++; });
+  }
+  // Pick against a uniform pick in the shown catalog (= whole pillar for S3all), pattern-tag fidelity.
+  const full = r => TRACK_PILLARS.map(p => rankPatternsByIntent(p, r.intent).map(x => x.pattern));
+  const rs = abl.filter(r => r.intent && r.expected?.length && Array.isArray(r.selectedIds));
+  const cat = new Map(rs.map(r => [r, full(r)]));
+  const rnd = perPromptMedian(rs, r => selectionBaselines(r.expected, cat.get(r).map(c => c.map(p => tagsForPatternIds([p.id])))).random.f1);
+  const t1 = perPromptMedian(rs, r => prf1(r.expected, tagsForPatternIds(cat.get(r).map(c => c[0].id))).f1);
+  const ach = perPromptMedian(rs, r => prf1(r.expected, tagsForPatternIds(r.selectedIds)).f1);
+  discussion.ablationS3all = {
+    file: ABL, gitCommit: META_ABL.gitCommit, ollamaVersion: META_ABL.ollamaVersion, runs: abl.length,
+    pairedWith: 'S3 of run 2 (same prompt, repetition, seed)',
+    validity: { S3: est(pp2, 'S3', 'validityRate'), S3all: est(ppA, 'S3all', 'validityRate'), diff: paired('validityRate') },
+    f1Code: { S3: est(pp2, 'S3', 'f1Code'), S3all: est(ppA, 'S3all', 'f1Code'), diff: paired('f1Code') },
+    f1PatternTags: { S3: est(pp2, 'S3', 'f1'), S3all: est(ppA, 'S3all', 'f1'), diff: paired('f1') },
+    latencyMedianMs: { S3: est(pp2, 'S3', 'latencyMedian'), S3all: est(ppA, 'S3all', 'latencyMedian'), diff: paired('latencyMedian') },
+    promptTokens: {
+      S3: median(tokSeries(s3)), S3all: median(tokSeries(abl)),
+      diff: pairedDiffCI(tokSeries(s3), tokSeries(abl), median, BOOTSTRAP),
+      maxPerRunS3all: Math.max(...abl.map(r => r.llm.promptTokens)),
+    },
+    pickRank: { S3: rankStats(s3), S3all: rankStats(abl) },
+    sharePicksSameAsS3: same / n,
+    pickVsChance: {
+      achieved: ciOf(ach), randomInCatalog: ciOf(rnd), alwaysRank1: ciOf(t1),
+      ceiling: WIDTH.stages.S3.perWidth.all.ceilingF1.medianPrompts,
+      pairedAchievedMinusRandom: pairedDiffCI(rnd, ach, median, BOOTSTRAP),
+      pairedAchievedMinusRank1: pairedDiffCI(t1, ach, median, BOOTSTRAP),
+    },
   };
 }
 report.discussion = discussion;
@@ -544,6 +601,26 @@ write('katalogbreite.tex', [
       const d = x.pairedAchievedMinusRandom;
       return `${s} & ${num(b2.all.randomMedian)} & ${num(x.randomInCatalog.estimate)} & ${num(x.alwaysRank1.estimate)} & ${num(x.achieved.estimate)} & ${num(WIDTH.stages[s].perWidth[String(CATALOG)].ceilingF1.medianPrompts)} & ${num(d.estimate)} ${ciStr(d)} \\\\`;
     }),
+    '\\bottomrule',
+    '\\end{tabular}',
+  ].join('\n'));
+  // E. Ablation S3all against S3 (medians over prompts; Δ paired per prompt, S3all − S3).
+  const ab = report.discussion.ablationS3all;
+  const row = (label, x, f = num, scale = 1, d = 2) =>
+    `${label} & ${f(x.S3)} & ${f(x.S3all)} & ${f(x.diff.estimate)} & ${ciStr(x.diff, d, scale)} \\\\`;
+  const share = (label, k) => `${label} & ${num(ab.pickRank.S3[k])} & ${num(ab.pickRank.S3all[k])} & ${num(ab.pickRank.S3all[k] - ab.pickRank.S3[k])} & \\\\`;
+  write('s3all.tex', [
+    '\\begin{tabular}{@{}l c c r l@{}}',
+    '\\toprule',
+    'Messgröße & S3 & S3all & $\\Delta$ & 95-\\%-KI \\\\',
+    '\\midrule',
+    row('Gültigkeit', ab.validity),
+    row('Treue', ab.f1Code),
+    row('Treue (Schlagworte der Bausteine)', ab.f1PatternTags),
+    share('Wahl auf Platz~1 (Anteil)', 'shareRank1'),
+    share(`Wahl unter den ersten ${CATALOG} (Anteil)`, 'shareTop8'),
+    row('Prompt-Token je Lauf', ab.promptTokens, x => num(x, 0), 1, 0),
+    row('Zeit Median (s)', ab.latencyMedianMs, sec, 1000, 1),
     '\\bottomrule',
     '\\end{tabular}',
   ].join('\n'));

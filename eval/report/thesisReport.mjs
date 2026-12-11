@@ -417,6 +417,23 @@ const stageTable = sum => [
 write('stufen.tex', stageTable(SUM2));
 write('stufen-iteration1.tex', stageTable(SUM1));
 
+// Response time below 10 s (iteration 2) and prompt/output length per stage in both iterations
+// (medians over runs; S0, S1 come from run 1 in both summaries).
+write('antwortzeit.tex', [
+  '\\begin{tabular}{@{}l c c c c c@{}}',
+  '\\toprule',
+  ' & Läufe unter & \\multicolumn{2}{c}{Prompt-Token} & \\multicolumn{2}{c}{Ausgabe-Token} \\\\',
+  '\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}',
+  'Stufe & 10\\,s (\\%) & It.~1 & It.~2 & It.~1 & It.~2 \\\\',
+  '\\midrule',
+  ...STAGES.map(s => {
+    const a = SUM1.stages[s], b = SUM2.stages[s];
+    return `${s} & ${num(100 * b.latency.shareWithin10s, 1)} & ${num(a.tokens.promptMedian, 0)} & ${num(b.tokens.promptMedian, 0)} & ${num(a.tokens.evalMedian, 0)} & ${num(b.tokens.evalMedian, 0)} \\\\`;
+  }),
+  '\\bottomrule',
+  '\\end{tabular}',
+].join('\n'));
+
 // Error classes: S0, S1 (same in both iterations), S2 per iteration
 const errCols = ['syntax', 'unknown_function', 'unknown_sound', 'forbidden', 'runtime', 'degenerate', 'silent', 'no_pattern'];
 const errRow = (label, counts, n) => `${label} & ${errCols.map(c => counts[c] ?? 0).join(' & ')} & ${n - Object.values(counts).reduce((a, b) => a + b, 0)} \\\\`;
@@ -600,17 +617,35 @@ write('katalogbreite.tex', [
 {
   const pv = report.discussion.pickVsCatalogChance;
   write('wahl-katalog.tex', [
-    '\\begin{tabular}{@{}l c c c c c l@{}}',
+    '\\begin{tabular}{@{}l c c c c c l c@{}}',
     '\\toprule',
-    ' & \\multicolumn{2}{c}{Zufall} & & & & \\\\',
+    ' & \\multicolumn{2}{c}{Zufall} & & & & & Wahl auf \\\\',
     '\\cmidrule(lr){2-3}',
-    'Stufe & Bibliothek & Katalog & Platz~1 & erreicht & Obergrenze & $\\Delta$ erreicht $-$ Zufall (Katalog) \\\\',
+    'Stufe & Bibliothek & Katalog & stets Platz~1 & erreicht & Obergrenze & $\\Delta$ erreicht $-$ Zufall (Katalog) & Platz~1 (Anteil) \\\\',
     '\\midrule',
     ...SELECTION.map(s => {
       const x = pv[s];
       const d = x.pairedAchievedMinusRandom;
-      return `${s} & ${num(b2.all.randomMedian)} & ${num(x.randomInCatalog.estimate)} & ${num(x.alwaysRank1.estimate)} & ${num(x.achieved.estimate)} & ${num(WIDTH.stages[s].perWidth[String(CATALOG)].ceilingF1.medianPrompts)} & ${num(d.estimate)} ${ciStr(d)} \\\\`;
+      return `${s} & ${num(b2.all.randomMedian)} & ${num(x.randomInCatalog.estimate)} & ${num(x.alwaysRank1.estimate)} & ${num(x.achieved.estimate)} & ${num(WIDTH.stages[s].perWidth[String(CATALOG)].ceilingF1.medianPrompts)} & ${num(d.estimate)} ${ciStr(d)} & ${num(WIDTH.stages[s].shareRank1)} \\\\`;
     }),
+    '\\bottomrule',
+    '\\end{tabular}',
+  ].join('\n'));
+  // Graph effect S4 → S5 (same intent; catalog S5 against the catalog S4 would show). Shares in percent.
+  const ge = report.discussion.graphEffectS4toS5;
+  const pct = x => num(100 * x, 1);
+  write('graph-katalog.tex', [
+    '\\begin{tabular}{@{}l r@{}}',
+    '\\toprule',
+    'Merkmal & Anteil (\\%) \\\\',
+    '\\midrule',
+    `Läufe, in denen der Graph ansetzt (von ${ge.pairedRuns}) & ${pct(ge.shareRunsGraphSeeded)} \\\\`,
+    `Spuren mit anderem Baustein im Katalog (von ${ge.catalogPillars}) & ${pct(ge.shareCatalogOtherPatterns)} \\\\`,
+    `Spuren mit anderer Reihenfolge im Katalog & ${pct(ge.shareCatalogOtherOrder)} \\\\`,
+    `Spuren mit anderem Baustein auf Platz~1 & ${pct(ge.shareCatalogOtherRank1)} \\\\`,
+    '\\midrule',
+    `Spuren mit anderer Wahl, S4 gegen S5 & ${pct(ge.sharePicksDifferentS4vsS5)} \\\\`,
+    `Spuren mit anderer Wahl, S3 gegen S4 (gleicher Katalog) & ${pct(ge.sharePicksDifferentS3vsS4)} \\\\`,
     '\\bottomrule',
     '\\end{tabular}',
   ].join('\n'));

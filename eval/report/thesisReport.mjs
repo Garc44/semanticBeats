@@ -619,6 +619,10 @@ write('katalogbreite.tex', [
   const row = (label, x, f = num, scale = 1, d = 2) =>
     `${label} & ${f(x.S3)} & ${f(x.S3all)} & ${f(x.diff.estimate)} & ${ciStr(x.diff, d, scale)} \\\\`;
   const share = (label, k) => `${label} & ${num(ab.pickRank.S3[k])} & ${num(ab.pickRank.S3all[k])} & ${num(ab.pickRank.S3all[k] - ab.pickRank.S3[k])} & \\\\`;
+  // Reference values for pattern-tag fidelity in the catalog shown to the model
+  // (S3: top CATALOG of the ranking, pickVsCatalogChance; S3all: whole pillar, pickVsChance). Levels only.
+  const pvS3 = report.discussion.pickVsCatalogChance.S3, pvA = ab.pickVsChance;
+  const level = (label, a, b) => `${label} & ${num(a)} & ${num(b)} & & \\\\`;
   write('s3all.tex', [
     '\\begin{tabular}{@{}l c c r l@{}}',
     '\\toprule',
@@ -627,8 +631,15 @@ write('katalogbreite.tex', [
     row('Gültigkeit', ab.validity),
     row('Treue', ab.f1Code),
     row('Treue (Schlagworte der Bausteine)', ab.f1PatternTags),
+    level('\\quad zufällige Wahl im Katalog', pvS3.randomInCatalog.estimate, pvA.randomInCatalog.estimate),
+    level('\\quad stets Platz~1 des Katalogs', pvS3.alwaysRank1.estimate, pvA.alwaysRank1.estimate),
+    level('\\quad beste Kombination im Katalog', WIDTH.stages.S3.perWidth[String(CATALOG)].ceilingF1.medianPrompts, pvA.ceiling),
+    '\\midrule',
     share('Wahl auf Platz~1 (Anteil)', 'shareRank1'),
     share(`Wahl unter den ersten ${CATALOG} (Anteil)`, 'shareTop8'),
+    `Wahl gleich wie in S3 (Anteil) & -- & ${num(ab.sharePicksSameAsS3)} & & \\\\`,
+    `Späteste Wahl (Platz im Katalog) & ${ab.pickRank.S3.rankMax} & ${ab.pickRank.S3all.rankMax} & & \\\\`,
+    '\\midrule',
     row('Kombinationen je Beschreibung', ab.combinations, x => num(x, 1), 1, 1),
     row('Prompt-Token je Lauf', ab.promptTokens, x => num(x, 0), 1, 0),
     row('Zeit Median (s)', ab.latencyMedianMs, sec, 1000, 1),
